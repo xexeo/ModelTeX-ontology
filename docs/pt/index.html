@@ -20,7 +20,9 @@
       </a>
       <nav class="nav-links">
         <a href="#overview">Visão Geral</a>
+        <a href="#examples">Exemplos</a>
         <a href="#quickref">Referência Rápida</a>
+        <a href="../manual.pdf">Manual</a>
         <a href="#references">Referências</a>
         <a href="https://github.com/xexeo/ModelTeX-ontology">GitHub</a>
         <a class="nav-hub" href="https://xexeo.github.io/ModelTeX/pt/">ModelTeX</a>
@@ -37,16 +39,16 @@
       <div class="wrap">
         <div class="hero-logo-wrap"><img class="hero-logo" src="../logo.svg" alt="Logo modeltex-ontology"></div>
         <div class="badges">
-          <span class="badge">Em desenvolvimento · v0.1.0-dev</span>
-          <span class="badge">OMG DD 1.1 · modeltex-base</span>
+          <span class="badge stable">v0.1.0 · OMG DD 1.1</span>
           <span class="badge">W3C OWL 2 · VOWL 2.0</span>
           <span class="badge">pdfLaTeX e LuaLaTeX</span>
+          <span class="badge">LPPL 1.3c</span>
         </div>
         <h1>Diagramas de ontologias W3C OWL 2 e VOWL 2.0 em LaTeX e TikZ</h1>
         <p class="lead">Visualize ontologias OWL 2 (TBox) na notação gráfica canônica <strong>VOWL 2.0</strong> — círculos de classes, <code>owl:Thing</code>, classes equivalentes/externas/obsoletas, tipos de dados amarelos, caixas de propriedades azuis/verdes, disjunção, operadores de conjunto e cardinalidades — sobre <code>modeltex-base</code> (OMG DD 1.1).</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/xexeo/ModelTeX-ontology">GitHub</a>
-          <a class="btn btn-secondary" href="#overview">Manual (em breve)</a>
+          <a class="btn btn-secondary" href="../manual.pdf">Manual</a>
           <a class="btn btn-secondary" href="#quickref">Referência rápida</a>
           <a class="btn btn-secondary" href="https://xexeo.github.io/ModelTeX/pt/">ModelTeX</a>
         </div>
@@ -55,46 +57,98 @@
 
     <section class="alt" id="overview">
       <div class="wrap">
-        <h2 class="sec-title">Arquitetura e Notação VOWL 2.0 Planejadas</h2>
-        <p class="sec-sub">Em implementação ativa segundo o padrão de programação literária da família ModelTeX (<code>modeltex-ontology.dtx</code>).</p>
+        <h2 class="sec-title">Arquitetura VOWL 2.0 Canônica sobre OMG DD 1.1</h2>
+        <p class="sec-sub">Gerado a partir de fonte literária única em 4 fases (<code>modeltex-ontology.dtx</code>) com suíte executável de 5 testes em pdfLaTeX e LuaLaTeX.</p>
         <div class="cards-3">
           <article class="card">
             <span class="pill-tag">Classes e Tipos de Dados</span>
             <h3>Classes OWL, Thing e Literais</h3>
-            <p>Círculos VOWL (padrão, equivalente com duplo contorno, externa, obsoleta, <code>owl:Thing</code> tracejada) e retângulos amarelos de datatypes/literais.</p>
+            <p>Círculos VOWL (<code>\OWLClass</code> com opções <code>equivalent</code>, <code>external</code> e <code>deprecated</code>; <code>\OWLThing</code> tracejada), círculos compactos <code>\OWLOperator</code> e retângulos amarelos <code>\OWLDatatype</code> / <code>\OWLLiteral</code>.</p>
           </article>
           <article class="card">
             <span class="pill-tag">Propriedades e Axiomas</span>
             <h3>Objeto, Dado e Operadores de Conjunto</h3>
-            <p>Setas de propriedades de objeto (caixa azul) e de dado (caixa verde), <code>rdfs:subClassOf</code> com triângulo vazado, disjunção (<code>⊥</code>), união/interseção/complemento e cardinalidades.</p>
+            <p>Setas sólidas com caixas azuis <code>\OWLObjectProp</code> (<code>card=</code>, <code>inverse=</code>) e verdes <code>\OWLDatatypeProp</code>, <code>\OWLSubClassOf</code> com triângulo vazado, <code>\OWLDisjoint</code> (<code>⊥</code>) e <code>\OWLEquivalent</code> (<code>≡</code>).</p>
           </article>
           <article class="card">
             <span class="pill-tag">OMG DD 1.1</span>
             <h3>Modo Monocromático e Verificação</h3>
-            <p>Construído sobre <code>modeltex-base</code> com personalização local/global, modo estritamente P&amp;B <code>[monochrome]</code> e testes em pdfLaTeX e LuaLaTeX.</p>
+            <p>Construído sobre <code>modeltex-base</code> com validação de identificadores e extremidades, personalização via <code>\ModelTeXSetStyle</code> e modo estritamente P&amp;B <code>[monochrome]</code> distinguindo caixas sólidas (objeto) e tracejadas (dado).</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="quickref">
+    <section id="examples">
       <div class="wrap">
-        <h2 class="sec-title">Referência Rápida (API Planejada)</h2>
-        <p class="sec-sub">Ambiente: <code>\begin{ontologydiagram}[opções] ... \end{ontologydiagram}</code>. A referência completa de comandos e os exemplos compilados serão publicados na <code>v0.1.0</code>.</p>
+        <h2 class="sec-title">Exemplos de Ontologias VOWL 2.0 Renderizados</h2>
+        <p class="sec-sub">Compilados diretamente dos fontes independentes em <code>examples/</code> com <code>pdflatex</code> e renderizados em 180 DPI.</p>
+        <div class="cards-2">
+          <article class="card wide">
+            <span class="pill-tag">Ontologia de Domínio · VOWL 2.0</span>
+            <h3>Ontologia Universitária com <code>owl:Thing</code>, Hierarquia de Classes, Disjunção e Propriedades</h3>
+            <div class="fig"><img src="../ex-university-vowl.png" alt="Ontologia universitária VOWL 2.0 com owl:Thing, Person, Professor, Student, Course, xsd:string, xsd:integer, propriedades de objeto com cardinalidades e propriedades de dado"></div>
+          </article>
+          <article class="card wide">
+            <span class="pill-tag">Axiomas OWL 2 · Operadores de Conjunto</span>
+            <h3>Variantes de Classes (Equivalente, Externa, Obsoleta), Operadores de Conjunto e Propriedades Inversas</h3>
+            <div class="fig"><img src="../ex-axioms-vowl.png" alt="Diagrama de axiomas VOWL 2.0 com círculo duplo equivalente, círculo externo azul-ardósia, círculo pontilhado obsoleto, operadores união, interseção, complemento e disjunção, e caixa de propriedade inversa"></div>
+          </article>
+          <article class="card wide">
+            <span class="pill-tag">Monocromático · Pronto para Impressão</span>
+            <h3>Ontologia VOWL 2.0 em Preto e Branco (<code>\begin{ontologydiagram}[monochrome]</code>)</h3>
+            <div class="fig"><img src="../ex-monochrome.png" alt="Ontologia VOWL 2.0 estritamente preto e branco distinguindo caixas sólidas de propriedades de objeto e caixas tracejadas de propriedades de dado"></div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="alt" id="references">
+    <section class="alt" id="quickref">
+      <div class="wrap">
+        <h2 class="sec-title">Referência Rápida e Compilação</h2>
+        <p class="sec-sub">Ambiente: <code>\begin{ontologydiagram}[opções] ... \end{ontologydiagram}</code> (aceita <code>name=</code>, <code>monochrome</code> e chaves padrão do TikZ).</p>
+        <div class="cards-3">
+          <article class="card">
+            <span class="pill-tag">Nós VOWL 2.0</span>
+            <h3>5 Comandos de Forma</h3>
+            <p><code>\OWLClass[opts]{id}{rótulo}</code> (<code>equivalent</code>, <code>external</code>, <code>deprecated</code>)<br>
+               <code>\OWLThing[opts]{id}{rótulo}</code> (vazio assume <code>owl:Thing</code>)<br>
+               <code>\OWLDatatype[opts]{id}{rótulo}</code><br>
+               <code>\OWLLiteral[opts]{id}{rótulo}</code><br>
+               <code>\OWLOperator[opts]{id}{símbolo}</code> (<code>disjoint</code>, <code>union</code>, <code>intersection</code>, <code>complement</code>)</p>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Conectores VOWL 2.0</span>
+            <h3>5 Comandos de Aresta</h3>
+            <p><code>\OWLObjectProp[opts]{src}{dst}{rótulo}</code> (<code>card=</code>, <code>inverse=</code>)<br>
+               <code>\OWLDatatypeProp[opts]{src}{dst}{rótulo}</code> (<code>card=</code>; caixa tracejada em <code>monochrome</code>)<br>
+               <code>\OWLSubClassOf[opts]{sub}{super}</code> (<code>label</code> / <code>label=&lt;texto&gt;</code> opcional)<br>
+               <code>\OWLDisjoint[opts]{c1}{c2}</code><br>
+               <code>\OWLEquivalent[opts]{c1}{c2}</code></p>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Compilação</span>
+            <h3>Requer <code>modeltex-base</code> v0.6.5+</h3>
+            <pre><code>latex modeltex-ontology.ins
+pdflatex -halt-on-error modeltex-ontology-tests.tex
+lualatex -halt-on-error modeltex-ontology-tests.tex
+lualatex modeltex-ontology.dtx</code></pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="references">
       <div class="wrap">
         <h2 class="sec-title">Referências, Padrões e Ferramentas</h2>
         <p class="sec-sub">Especificação W3C OWL 2, artigos VOWL 2.0, WebVOWL e pacotes complementares da família ModelTeX.</p>
         <ul>
-          <li><a href="https://www.w3.org/TR/owl2-primer/" target="_blank" rel="noopener">W3C OWL 2 Web Ontology Language Primer (Segunda Edição)</a></li>
+          <li><a href="https://www.w3.org/TR/owl2-primer/" target="_blank" rel="noopener">W3C OWL 2 Web Ontology Language Primer (Segunda Edição; sem DOI)</a></li>
           <li><a href="https://service.tib.eu/webvowl/" target="_blank" rel="noopener">WebVOWL — Visualização Web de Ontologias</a></li>
-          <li><a href="https://doi.org/10.3233/SW-150200" target="_blank" rel="noopener">Lohmann, S., Negru, S., Haag, F., &amp; Ertl, T. (2016). Visualizing Ontologies with VOWL. Semantic Web, 7(4), 399–419 (DOI: 10.3233/SW-150200)</a></li>
-          <li><a href="https://doi.org/10.1007/978-3-319-13704-9_21" target="_blank" rel="noopener">Lohmann, S., et al. (2014). VOWL 2: User-Oriented Visualization of Ontologies. EKAW 2014 (DOI: 10.1007/978-3-319-13704-9_21)</a></li>
+          <li><a href="https://doi.org/10.3233/SW-150200" target="_blank" rel="noopener">Lohmann, S., Negru, S., Haag, F., &amp; Ertl, T. (2016). Visualizing ontologies with VOWL. Semantic Web, 7(4), 399–419 (DOI: 10.3233/SW-150200)</a></li>
+          <li><a href="https://doi.org/10.1007/978-3-319-13704-9_21" target="_blank" rel="noopener">Lohmann, S., Negru, S., Haag, F., &amp; Ertl, T. (2014). VOWL 2: User-Oriented Visualization of Ontologies. EKAW 2014, LNCS, pp. 266–281 (DOI: 10.1007/978-3-319-13704-9_21)</a></li>
           <li><a href="https://xexeo.github.io/ModelTeX-kg/pt/" target="_blank" rel="noopener">ModelTeX-kg — Grafos de Conhecimento de instâncias (RDF / LPG, pacote complementar)</a></li>
-          <li><a href="https://www.omg.org/spec/DD/1.1/" target="_blank" rel="noopener">OMG Diagram Definition (DD) 1.1 Specification</a></li>
+          <li><a href="https://www.omg.org/spec/DD/1.1/" target="_blank" rel="noopener">OMG Diagram Definition (DD) 1.1 Specification (2015; sem DOI)</a></li>
         </ul>
       </div>
     </section>
