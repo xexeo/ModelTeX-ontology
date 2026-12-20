@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>modeltex-ontology — Diagramas de Ontologias W3C OWL 2 e VOWL 2.0 em LaTeX e TikZ</title>
+  <meta name="description" content="Visualização de ontologias W3C OWL 2 na notação VOWL 2.0 (círculos de classes, tipos de dados, propriedades de objeto/dado, operadores de conjunto e cardinalidades) em LaTeX e TikZ sobre modeltex-base (OMG DD 1.1).">
+  <meta name="author" content="Geraldo Xexéo">
+  <link rel="alternate" hreflang="en" href="https://xexeo.github.io/ModelTeX-ontology/">
+  <link rel="alternate" hreflang="pt-BR" href="https://xexeo.github.io/ModelTeX-ontology/pt/">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="nav-brand" href="./">
+        <img src="../favicon.svg" alt="Ícone modeltex-ontology">
+        <span>ModelTeX<span class="suffix">-ontology</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#overview">Visão Geral</a>
+        <a href="#quickref">Referência Rápida</a>
+        <a href="#references">Referências</a>
+        <a href="https://github.com/xexeo/ModelTeX-ontology">GitHub</a>
+        <a class="nav-hub" href="https://xexeo.github.io/ModelTeX/pt/">ModelTeX</a>
+        <span class="lang-switch" aria-label="Idioma">
+          <a href="../"><span class="flag flag-us"></span>EN</a>
+          <a href="./" aria-current="page"><span class="flag flag-br"></span>PT-BR</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-logo-wrap"><img class="hero-logo" src="../logo.svg" alt="Logo modeltex-ontology"></div>
+        <div class="badges">
+          <span class="badge">Em desenvolvimento · v0.1.0-dev</span>
+          <span class="badge">OMG DD 1.1 · modeltex-base</span>
+          <span class="badge">W3C OWL 2 · VOWL 2.0</span>
+          <span class="badge">pdfLaTeX e LuaLaTeX</span>
+        </div>
+        <h1>Diagramas de ontologias W3C OWL 2 e VOWL 2.0 em LaTeX e TikZ</h1>
+        <p class="lead">Visualize ontologias OWL 2 (TBox) na notação gráfica canônica <strong>VOWL 2.0</strong> — círculos de classes, <code>owl:Thing</code>, classes equivalentes/externas/obsoletas, tipos de dados amarelos, caixas de propriedades azuis/verdes, disjunção, operadores de conjunto e cardinalidades — sobre <code>modeltex-base</code> (OMG DD 1.1).</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/xexeo/ModelTeX-ontology">GitHub</a>
+          <a class="btn btn-secondary" href="#overview">Manual (em breve)</a>
+          <a class="btn btn-secondary" href="#quickref">Referência rápida</a>
+          <a class="btn btn-secondary" href="https://xexeo.github.io/ModelTeX/pt/">ModelTeX</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="overview">
+      <div class="wrap">
+        <h2 class="sec-title">Arquitetura e Notação VOWL 2.0 Planejadas</h2>
+        <p class="sec-sub">Em implementação ativa segundo o padrão de programação literária da família ModelTeX (<code>modeltex-ontology.dtx</code>).</p>
+        <div class="cards-3">
+          <article class="card">
+            <span class="pill-tag">Classes e Tipos de Dados</span>
+            <h3>Classes OWL, Thing e Literais</h3>
+            <p>Círculos VOWL (padrão, equivalente com duplo contorno, externa, obsoleta, <code>owl:Thing</code> tracejada) e retângulos amarelos de datatypes/literais.</p>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Propriedades e Axiomas</span>
+            <h3>Objeto, Dado e Operadores de Conjunto</h3>
+            <p>Setas de propriedades de objeto (caixa azul) e de dado (caixa verde), <code>rdfs:subClassOf</code> com triângulo vazado, disjunção (<code>⊥</code>), união/interseção/complemento e cardinalidades.</p>
+          </article>
+          <article class="card">
+            <span class="pill-tag">OMG DD 1.1</span>
+            <h3>Modo Monocromático e Verificação</h3>
+            <p>Construído sobre <code>modeltex-base</code> com personalização local/global, modo estritamente P&amp;B <code>[monochrome]</code> e testes em pdfLaTeX e LuaLaTeX.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickref">
+      <div class="wrap">
+        <h2 class="sec-title">Referência Rápida (API Planejada)</h2>
+        <p class="sec-sub">Ambiente: <code>\begin{ontologydiagram}[opções] ... \end{ontologydiagram}</code>. A referência completa de comandos e os exemplos compilados serão publicados na <code>v0.1.0</code>.</p>
+      </div>
+    </section>
+
+    <section class="alt" id="references">
+      <div class="wrap">
+        <h2 class="sec-title">Referências, Padrões e Ferramentas</h2>
+        <p class="sec-sub">Especificação W3C OWL 2, artigos VOWL 2.0, WebVOWL e pacotes complementares da família ModelTeX.</p>
+        <ul>
+          <li><a href="https://www.w3.org/TR/owl2-primer/" target="_blank" rel="noopener">W3C OWL 2 Web Ontology Language Primer (Segunda Edição)</a></li>
+          <li><a href="https://service.tib.eu/webvowl/" target="_blank" rel="noopener">WebVOWL — Visualização Web de Ontologias</a></li>
+          <li><a href="https://doi.org/10.3233/SW-150200" target="_blank" rel="noopener">Lohmann, S., Negru, S., Haag, F., &amp; Ertl, T. (2016). Visualizing Ontologies with VOWL. Semantic Web, 7(4), 399–419 (DOI: 10.3233/SW-150200)</a></li>
+          <li><a href="https://doi.org/10.1007/978-3-319-13704-9_21" target="_blank" rel="noopener">Lohmann, S., et al. (2014). VOWL 2: User-Oriented Visualization of Ontologies. EKAW 2014 (DOI: 10.1007/978-3-319-13704-9_21)</a></li>
+          <li><a href="https://xexeo.github.io/ModelTeX-kg/pt/" target="_blank" rel="noopener">ModelTeX-kg — Grafos de Conhecimento de instâncias (RDF / LPG, pacote complementar)</a></li>
+          <li><a href="https://www.omg.org/spec/DD/1.1/" target="_blank" rel="noopener">OMG Diagram Definition (DD) 1.1 Specification</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://xexeo.github.io/assets/header.js" defer></script>
+  <script src="https://xexeo.github.io/ModelTeX/assets/modeltex-chrome.js" defer></script>
+  <script src="https://xexeo.github.io/assets/footer.js" defer></script>
+</body>
+</html>
